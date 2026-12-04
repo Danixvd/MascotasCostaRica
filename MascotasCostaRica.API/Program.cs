@@ -1,3 +1,5 @@
+using MascotasCostaRica.Application.Mapping;
+using MascotasCostaRica.Application.Services;
 using MascotasCostaRica.Infrastructure.Data;
 using MascotasCostaRica.Infrastructure.Repository;
 using Microsoft.EntityFrameworkCore;
@@ -17,6 +19,15 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services.AddScoped<IDuennoRepository, DuennoRepository>();
 builder.Services.AddScoped<IMascotaRepository, MascotaRepository>();
 builder.Services.AddScoped<ICitaRepository, CitaRepository>();
+
+// Servicios de la capa de aplicacion
+builder.Services.AddScoped<IDuennoServicio, DuennoServicio>();
+builder.Services.AddScoped<IMascotaServicio, MascotaServicio>();
+builder.Services.AddScoped<ICitaServicio, CitaServicio>();
+builder.Services.AddSingleton<IReloj, RelojSistema>(); // Singleton: no tiene estado, una sola instancia para toda la app
+
+// AutoMapper con el perfil MapeoClases
+builder.Services.AddAutoMapper(cfg => { }, typeof(MapeoClases));
 
 var app = builder.Build();
 

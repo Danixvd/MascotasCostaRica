@@ -1,3 +1,117 @@
 @MascotasCostaRica.API_HostAddress = http://localhost:5135
 
+### ================= DUEÑOS =================
+
+### Listar dueños
+GET {{MascotasCostaRica.API_HostAddress}}/api/Duennos
+Accept: application/json
+
+### Obtener dueño por id
+GET {{MascotasCostaRica.API_HostAddress}}/api/Duennos/1
+
+### Mascotas de un dueño
+GET {{MascotasCostaRica.API_HostAddress}}/api/Duennos/1/Mascotas
+
+### Registrar dueño
+POST {{MascotasCostaRica.API_HostAddress}}/api/Duennos
+Content-Type: application/json
+
+{
+  "nombre": "Ana Mora Jiménez",
+  "telefono": "88887777"
+}
+
+### Registrar dueño con teléfono inválido (400)
+POST {{MascotasCostaRica.API_HostAddress}}/api/Duennos
+Content-Type: application/json
+
+{
+  "nombre": "Teléfono Malo",
+  "telefono": "8888-7777"
+}
+
+### Actualizar dueño
+PUT {{MascotasCostaRica.API_HostAddress}}/api/Duennos/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Ana Mora Jiménez",
+  "telefono": "22223333"
+}
+
+### Eliminar dueño (409 si tiene mascotas)
+DELETE {{MascotasCostaRica.API_HostAddress}}/api/Duennos/1
+
+### ================= MASCOTAS =================
+
+### Listar mascotas
+GET {{MascotasCostaRica.API_HostAddress}}/api/Mascotas
+
+### Registrar mascota
+POST {{MascotasCostaRica.API_HostAddress}}/api/Mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Luna",
+  "especie": "Gato",
+  "edad": 2,
+  "fkDuenno": 1
+}
+
+### Registrar mascota con edad negativa (400)
+POST {{MascotasCostaRica.API_HostAddress}}/api/Mascotas
+Content-Type: application/json
+
+{
+  "nombre": "Error",
+  "especie": "Perro",
+  "edad": -1,
+  "fkDuenno": 1
+}
+
+### Historial de citas de una mascota
+GET {{MascotasCostaRica.API_HostAddress}}/api/Mascotas/1/Citas
+
+### Eliminar mascota (también elimina sus citas)
+DELETE {{MascotasCostaRica.API_HostAddress}}/api/Mascotas/1
+
+### ================= CITAS =================
+
+### Citas futuras ordenadas por fecha
+GET {{MascotasCostaRica.API_HostAddress}}/api/Citas/Futuras
+
+### Agendar cita
+POST {{MascotasCostaRica.API_HostAddress}}/api/Citas
+Content-Type: application/json
+
+{
+  "fkMascota": 1,
+  "fechaHora": "2030-01-15T09:00:00",
+  "motivo": "Vacuna anual"
+}
+
+### Agendar la MISMA cita otra vez (409: cita duplicada)
+POST {{MascotasCostaRica.API_HostAddress}}/api/Citas
+Content-Type: application/json
+
+{
+  "fkMascota": 1,
+  "fechaHora": "2030-01-15T09:00:00",
+  "motivo": "Duplicada"
+}
+
+### Agendar cita en el pasado (400)
+POST {{MascotasCostaRica.API_HostAddress}}/api/Citas
+Content-Type: application/json
+
+{
+  "fkMascota": 1,
+  "fechaHora": "2020-01-01T09:00:00",
+  "motivo": "Pasada"
+}
+
+### Eliminar cita
+DELETE {{MascotasCostaRica.API_HostAddress}}/api/Citas/1
+
 ###

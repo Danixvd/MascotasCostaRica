@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Mascotas";
+    var duennos = (List<DuennoDto>)ViewBag.Duennos;
+    var duennoId = (int)ViewBag.DuennoId;
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-heart-fill"></i> Mascotas</h1>
+        <p class="page-subtitle">Pacientes de la clínica y sus dueños</p>
+    </div>
+    <button type="button" class="btn btn-crear" id="btnNuevaMascota" data-bs-toggle="modal" data-bs-target="#modalCrearMascota">
+        <i class="bi bi-plus-lg"></i> Nueva mascota
+    </button>
+</div>
+
+<div class="tarjeta">
+    <h2 class="tarjeta-titulo"><i class="bi bi-list-ul"></i> Lista de mascotas</h2>
+
+    <div class="filtro">
+        <label for="filtroDuenno"><i class="bi bi-funnel"></i> Ver mascotas de:</label>
+        <select id="filtroDuenno" class="form-select">
+            <option value="0">Todos los dueños</option>
+            @foreach (var duenno in duennos)
+            {
+                <option value="@duenno.Id" selected="@(duenno.Id == duennoId)">@duenno.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <table id="tblMascota" class="display" style="width:100%">
+        <thead>
+            <tr>
+                <th style="width:7%">Id</th>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Edad</th>
+                <th>Dueño</th>
+                <th style="width:16%" class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+@await Html.PartialAsync("_Create", new MascotaDto())
+@await Html.PartialAsync("_Edit", new MascotaDto())
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/mascota.js" asp-append-version="true"></script>
+}

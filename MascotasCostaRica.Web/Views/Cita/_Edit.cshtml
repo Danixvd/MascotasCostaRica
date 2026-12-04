@@ -1,0 +1,25 @@
+@model MascotasCostaRica.Application.Dtos.CitaDto
+
+<div class="modal fade modal-clinica" id="modalEditarCita" tabindex="-1" aria-labelledby="modalEditarCitaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="formEditarCita" asp-controller="Cita" asp-action="ActualizarCita" method="post" novalidate>
+                <div class="modal-header">
+                    <div>
+                        <span class="modal-eyebrow">REPROGRAMAR</span>
+                        <h5 class="modal-title" id="modalEditarCitaLabel">Editar cita médica</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <input asp-for="Id" type="hidden" />
+                    <partial name="_CamposCita" model="Model" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primario" id="btnEditarCita"><i class="bi bi-check2"></i> Guardar cambios</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,8 +1,80 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model InicioViewModel
+@{
+    ViewData["Title"] = "Inicio";
+    var cultura = new System.Globalization.CultureInfo("es-CR");
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<section class="hero">
+    <span class="hero-huella"><partial name="_IconoHuella" /></span>
+    <h1>¡Pura vida, bienvenidos!</h1>
+    <p>Gestione los dueños, las mascotas y las citas médicas de la Clínica Veterinaria Mascotas Costa Rica desde un solo lugar.</p>
+</section>
+
+@if (Model.MensajeError is not null)
+{
+    <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+        <i class="bi bi-exclamation-octagon"></i> @Model.MensajeError
+    </div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <a class="tarjeta stat" asp-controller="Duenno" asp-action="Index">
+            <span class="stat-icono"><i class="bi bi-people-fill"></i></span>
+            <span>
+                <span class="stat-valor d-block">@Model.TotalDuennos</span>
+                <span class="stat-etiqueta">Dueños registrados</span>
+            </span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="tarjeta stat" asp-controller="Mascota" asp-action="Index">
+            <span class="stat-icono"><i class="bi bi-heart-fill"></i></span>
+            <span>
+                <span class="stat-valor d-block">@Model.TotalMascotas</span>
+                <span class="stat-etiqueta">Mascotas atendidas</span>
+            </span>
+        </a>
+    </div>
+    <div class="col-md-4">
+        <a class="tarjeta stat" asp-controller="Cita" asp-action="Index">
+            <span class="stat-icono"><i class="bi bi-calendar-heart-fill"></i></span>
+            <span>
+                <span class="stat-valor d-block">@Model.TotalCitasFuturas</span>
+                <span class="stat-etiqueta">Citas próximas</span>
+            </span>
+        </a>
+    </div>
+</div>
+
+<div class="tarjeta">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2 class="tarjeta-titulo"><i class="bi bi-clock-history"></i> Próximas citas</h2>
+        <a class="btn btn-sm btn-secundario" asp-controller="Cita" asp-action="Index">Ver todas</a>
+    </div>
+
+    @if (Model.ProximasCitas.Count == 0)
+    {
+        <p class="texto-suave mb-0">No hay citas agendadas próximamente.</p>
+    }
+    else
+    {
+        <ul class="lista-citas">
+            @foreach (var cita in Model.ProximasCitas)
+            {
+                <li>
+                    <span class="fecha-cita">
+                        <span class="dia">@cita.FechaHora.ToString("dd", cultura)</span>
+                        <span class="mes">@cita.FechaHora.ToString("MMM", cultura)</span>
+                    </span>
+                    <span class="flex-grow-1">
+                        <strong>@cita.Mascota?.Nombre</strong>
+                        <span class="texto-suave">· @cita.Mascota?.Duenno?.Nombre</span>
+                        <span class="d-block texto-suave">@cita.Motivo</span>
+                    </span>
+                    <span class="badge badge-proxima">@cita.FechaHora.ToString("h:mm tt", cultura)</span>
+                </li>
+            }
+        </ul>
+    }
 </div>

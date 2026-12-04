@@ -1,31 +1,453 @@
+/* =========================================================
+   Mascotas Costa Rica - Paleta ciruela + coral (sin verde)
+   ========================================================= */
+:root {
+    --mc-ciruela: #5B2A86;
+    --mc-ciruela-oscuro: #3E1C5C;
+    --mc-ciruela-suave: #EFE6F6;
+    --mc-coral: #F2785C;
+    --mc-coral-oscuro: #D95F43;
+    --mc-durazno: #FCE3D8;
+    --mc-crema: #FBF7F2;
+    --mc-tinta: #2B2135;
+    --mc-gris: #6E6478;
+    --mc-borde: #E8DFEE;
+    --mc-rojo: #C8344B;
+    --mc-ambar: #E0A526;
+    --mc-radio: 14px;
+    --mc-sombra: 0 6px 24px rgba(62, 28, 92, 0.08);
+    /* Bootstrap usa estas variables para enlaces, foco, etc. */
+    --bs-primary: var(--mc-ciruela);
+    --bs-primary-rgb: 91, 42, 134;
+    --bs-link-color: var(--mc-ciruela);
+    --bs-link-color-rgb: 91, 42, 134;
+    --bs-link-hover-color: var(--mc-ciruela-oscuro);
+    --bs-body-color: var(--mc-tinta);
+    --bs-body-bg: var(--mc-crema);
+}
+
 html {
-  font-size: 14px;
-}
-
-@media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    background: var(--mc-crema);
+    color: var(--mc-tinta);
+    margin-bottom: 70px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+/* ---------- Navegacion ---------- */
+.navbar-clinica {
+    background: linear-gradient(90deg, var(--mc-ciruela-oscuro), var(--mc-ciruela));
+    box-shadow: var(--mc-sombra);
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.navbar-clinica .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-weight: 400;
+}
+
+.navbar-clinica .brand-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--mc-coral);
+    color: #fff;
+    font-size: 1.25rem;
+}
+
+.navbar-clinica .nav-link {
+    color: rgba(255, 255, 255, .8);
+    border-radius: 999px;
+    padding: .4rem .9rem !important;
+}
+
+.navbar-clinica .nav-link:hover,
+.navbar-clinica .nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, .14);
+}
+
+.footer-clinica {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    line-height: 60px;
+    color: var(--mc-gris);
+    font-size: .9rem;
+    border-top: 1px solid var(--mc-borde);
+}
+
+/* ---------- Encabezado de pagina ---------- */
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.page-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--mc-ciruela-oscuro);
+    margin: 0;
+}
+
+.page-title i {
+    color: var(--mc-coral);
+}
+
+.page-subtitle {
+    color: var(--mc-gris);
+    margin: .2rem 0 0;
+}
+
+/* ---------- Botones ---------- */
+.btn-crear {
+    background: var(--mc-coral);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: .55rem 1.3rem;
+    font-weight: 600;
+    box-shadow: 0 4px 14px rgba(242, 120, 92, .35);
+}
+
+.btn-crear:hover,
+.btn-crear:focus {
+    background: var(--mc-coral-oscuro);
+    color: #fff;
+}
+
+.btn-primario {
+    background: var(--mc-ciruela);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-primario:hover,
+.btn-primario:focus {
+    background: var(--mc-ciruela-oscuro);
+    color: #fff;
+}
+
+.btn-secundario {
+    background: transparent;
+    color: var(--mc-gris);
+    border: 1px solid var(--mc-borde);
+    border-radius: 10px;
+}
+
+.btn-secundario:hover {
+    background: var(--mc-ciruela-suave);
+    color: var(--mc-ciruela-oscuro);
+}
+
+.table-actions {
+    display: flex;
+    gap: .35rem;
+    justify-content: center;
+}
+
+.btn-action {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .15s, filter .15s;
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+    filter: brightness(.95);
+}
+
+.btn-action-ver {
+    background: var(--mc-ciruela-suave);
+    color: var(--mc-ciruela);
+}
+
+.btn-action-edit {
+    background: #FBF0D6;
+    color: #9A6E0C;
+}
+
+.btn-action-delete {
+    background: #F8DDE2;
+    color: var(--mc-rojo);
+}
+
+/* ---------- Tarjetas y tablas ---------- */
+.tarjeta {
+    background: #fff;
+    border: 1px solid var(--mc-borde);
+    border-radius: var(--mc-radio);
+    box-shadow: var(--mc-sombra);
+    padding: 1.25rem;
+}
+
+.tarjeta-titulo {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--mc-ciruela-oscuro);
+    margin-bottom: 1rem;
+}
+
+.tarjeta-titulo i {
+    color: var(--mc-coral);
+}
+
+table.dataTable thead th {
+    background: var(--mc-ciruela-suave);
+    color: var(--mc-ciruela-oscuro);
+    font-weight: 700;
+    border-bottom: none !important;
+}
+
+table.dataTable thead th:first-child {
+    border-top-left-radius: 10px;
+}
+
+table.dataTable thead th:last-child {
+    border-top-right-radius: 10px;
+}
+
+table.dataTable tbody tr:hover > * {
+    background: var(--mc-durazno) !important;
+    box-shadow: none !important;
+}
+
+div.dt-container .dt-paging .dt-paging-button.current,
+div.dt-container .dt-paging .dt-paging-button.current:hover {
+    background: var(--mc-ciruela) !important;
+    border-color: var(--mc-ciruela) !important;
+    color: #fff !important;
+    border-radius: 8px;
+}
+
+div.dt-container .dt-input:focus,
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--mc-ciruela);
+    box-shadow: 0 0 0 .2rem rgba(91, 42, 134, .15);
+}
+
+.badge-especie {
+    background: var(--mc-durazno);
+    color: var(--mc-coral-oscuro);
+    font-weight: 600;
+    border-radius: 999px;
+    padding: .35em .8em;
+}
+
+.badge-proxima {
+    background: var(--mc-ciruela-suave);
+    color: var(--mc-ciruela);
+    border-radius: 999px;
+}
+
+.badge-pasada {
+    background: #EEEAF0;
+    color: var(--mc-gris);
+    border-radius: 999px;
+}
+
+.texto-suave {
+    color: var(--mc-gris);
+}
+
+/* ---------- Filtros ---------- */
+.filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+.filtro label {
+    font-weight: 600;
+    color: var(--mc-ciruela-oscuro);
+    margin: 0;
+}
+
+.filtro .form-select {
+    max-width: 340px;
+}
+
+/* ---------- Pestañas ---------- */
+.nav-pills-clinica .nav-link {
+    color: var(--mc-ciruela);
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.nav-pills-clinica .nav-link.active {
+    background: var(--mc-ciruela);
+    color: #fff;
+}
+
+/* ---------- Modales ---------- */
+.modal-clinica .modal-content {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.modal-clinica .modal-header {
+    background: linear-gradient(90deg, var(--mc-ciruela-oscuro), var(--mc-ciruela));
+    color: #fff;
+    border: none;
+}
+
+.modal-clinica .modal-header .btn-close {
+    filter: invert(1) grayscale(1) brightness(2);
+}
+
+.modal-clinica .modal-eyebrow {
+    display: block;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    color: var(--mc-durazno);
+}
+
+.modal-clinica .form-label {
+    font-weight: 600;
+    color: var(--mc-ciruela-oscuro);
+}
+
+.modal-clinica .modal-footer {
+    border-top: 1px solid var(--mc-borde);
+}
+
+.field-validation-error,
+.text-danger {
+    color: var(--mc-rojo) !important;
+    font-size: .85rem;
+}
+
+.input-validation-error {
+    border-color: var(--mc-rojo) !important;
+}
+
+/* ---------- Inicio ---------- */
+.hero {
+    background: linear-gradient(120deg, var(--mc-ciruela-oscuro), var(--mc-ciruela) 60%, #7B3FA8);
+    color: #fff;
+    border-radius: 22px;
+    padding: 2.2rem 2rem;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.75rem;
+}
+
+.hero h1 {
+    font-weight: 800;
+    font-size: 2rem;
+}
+
+.hero p {
+    color: rgba(255, 255, 255, .85);
+    max-width: 560px;
+    margin: 0;
+}
+
+.hero .hero-huella {
+    position: absolute;
+    right: -10px;
+    bottom: -30px;
+    font-size: 11rem;
+    color: var(--mc-coral);
+    opacity: .35;
+    transform: rotate(-18deg);
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s;
+}
+
+.stat:hover {
+    transform: translateY(-2px);
+    color: inherit;
+}
+
+.stat-icono {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--mc-durazno);
+    color: var(--mc-coral-oscuro);
+}
+
+.stat-valor {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--mc-ciruela-oscuro);
+    line-height: 1;
+}
+
+.stat-etiqueta {
+    color: var(--mc-gris);
+}
+
+.lista-citas {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lista-citas li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: .75rem 0;
+    border-bottom: 1px dashed var(--mc-borde);
+}
+
+.lista-citas li:last-child {
+    border-bottom: none;
+}
+
+.fecha-cita {
+    min-width: 64px;
+    text-align: center;
+    background: var(--mc-ciruela-suave);
+    color: var(--mc-ciruela);
+    border-radius: 12px;
+    padding: .35rem .5rem;
+    line-height: 1.1;
+}
+
+.fecha-cita .dia {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.fecha-cita .mes {
+    font-size: .75rem;
+    text-transform: uppercase;
 }

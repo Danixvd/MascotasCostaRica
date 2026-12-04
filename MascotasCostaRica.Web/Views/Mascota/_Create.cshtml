@@ -1,0 +1,33 @@
+@model MascotasCostaRica.Application.Dtos.MascotaDto
+
+<div class="modal fade modal-clinica" id="modalCrearMascota" tabindex="-1" aria-labelledby="modalCrearMascotaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="formCrearMascota" asp-controller="Mascota" asp-action="CrearMascota" method="post" novalidate>
+                <div class="modal-header">
+                    <div>
+                        <span class="modal-eyebrow">NUEVO PACIENTE</span>
+                        <h5 class="modal-title" id="modalCrearMascotaLabel">Registrar mascota</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <partial name="_CamposMascota" model="Model" />
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primario" id="btnGuardarMascota"><i class="bi bi-check2"></i> Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<datalist id="especiesComunes">
+    <option value="Perro"></option>
+    <option value="Gato"></option>
+    <option value="Conejo"></option>
+    <option value="Ave"></option>
+    <option value="Hámster"></option>
+    <option value="Tortuga"></option>
+</datalist>

@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Dueños";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-people-fill"></i> Dueños</h1>
+        <p class="page-subtitle">Clientes de la clínica y sus datos de contacto</p>
+    </div>
+    <button type="button" class="btn btn-crear" data-bs-toggle="modal" data-bs-target="#modalCrearDuenno">
+        <i class="bi bi-person-plus"></i> Nuevo dueño
+    </button>
+</div>
+
+<div class="tarjeta">
+    <h2 class="tarjeta-titulo"><i class="bi bi-list-ul"></i> Lista de dueños</h2>
+    <table id="tblDuenno" class="display" style="width:100%">
+        <thead>
+            <tr>
+                <th style="width:8%">Id</th>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th style="width:16%" class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+@await Html.PartialAsync("_Create", new DuennoDto())
+@await Html.PartialAsync("_Edit", new DuennoDto())
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/duenno.js" asp-append-version="true"></script>
+}

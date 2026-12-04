@@ -1,0 +1,34 @@
+@model DuennoDto
+
+<div class="modal fade modal-clinica" id="modalCrearDuenno" tabindex="-1" aria-labelledby="modalCrearDuennoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <form id="formCrearDuenno" asp-controller="Duenno" asp-action="CrearDuenno" method="post" novalidate>
+                <div class="modal-header">
+                    <div>
+                        <span class="modal-eyebrow">NUEVO REGISTRO</span>
+                        <h5 class="modal-title" id="modalCrearDuennoLabel">Registrar dueño</h5>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label asp-for="Nombre" class="form-label">Nombre completo</label>
+                        <input asp-for="Nombre" class="form-control" placeholder="Ej. Ana Mora Jiménez" autocomplete="off" />
+                        <span asp-validation-for="Nombre" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Telefono" class="form-label">Teléfono</label>
+                        <input asp-for="Telefono" class="form-control" placeholder="Ej. 88887777" maxlength="8" inputmode="numeric" autocomplete="off" />
+                        <span asp-validation-for="Telefono" class="text-danger"></span>
+                        <div class="form-text">8 dígitos, sin guiones ni espacios.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secundario" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primario" id="btnGuardarDuenno"><i class="bi bi-check2"></i> Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

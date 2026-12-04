@@ -6,6 +6,7 @@ public class CitaDto
 {
     public int Id { get; set; }
 
+    [Required(ErrorMessage = "Debe seleccionar una mascota.")]
     [Range(1, int.MaxValue, ErrorMessage = "Debe seleccionar una mascota.")]
     public int FkMascota { get; set; }
 

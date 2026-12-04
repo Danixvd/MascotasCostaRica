@@ -1,0 +1,84 @@
+@{
+    ViewData["Title"] = "Citas";
+    var mascotas = (List<MascotaDto>)ViewBag.Mascotas;
+    var mascotaId = (int)ViewBag.MascotaId;
+    var abrirHistorial = mascotaId > 0;
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="page-title"><i class="bi bi-calendar-heart-fill"></i> Citas médicas</h1>
+        <p class="page-subtitle">Agenda de la clínica e historial de cada mascota</p>
+    </div>
+    <button type="button" class="btn btn-crear" id="btnNuevaCita" data-bs-toggle="modal" data-bs-target="#modalCrearCita">
+        <i class="bi bi-calendar-plus"></i> Agendar cita
+    </button>
+</div>
+
+<ul class="nav nav-pills nav-pills-clinica mb-3" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link @(abrirHistorial ? "" : "active")" id="tabFuturas" data-bs-toggle="pill" data-bs-target="#panelFuturas" type="button" role="tab">
+            <i class="bi bi-calendar-week"></i> Próximas citas
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link @(abrirHistorial ? "active" : "")" id="tabHistorial" data-bs-toggle="pill" data-bs-target="#panelHistorial" type="button" role="tab">
+            <i class="bi bi-clock-history"></i> Historial por mascota
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade @(abrirHistorial ? "" : "show active")" id="panelFuturas" role="tabpanel">
+        <div class="tarjeta">
+            <h2 class="tarjeta-titulo"><i class="bi bi-sort-down-alt"></i> Citas futuras ordenadas por fecha</h2>
+            <table id="tblCitasFuturas" class="display" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Fecha y hora</th>
+                        <th>Mascota</th>
+                        <th>Dueño</th>
+                        <th>Motivo</th>
+                        <th style="width:12%" class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="tab-pane fade @(abrirHistorial ? "show active" : "")" id="panelHistorial" role="tabpanel">
+        <div class="tarjeta">
+            <h2 class="tarjeta-titulo"><i class="bi bi-journal-medical"></i> Historial médico</h2>
+            <div class="filtro">
+                <label for="filtroMascota"><i class="bi bi-heart"></i> Mascota:</label>
+                <select id="filtroMascota" class="form-select">
+                    <option value="0">Seleccione una mascota</option>
+                    @foreach (var mascota in mascotas)
+                    {
+                        <option value="@mascota.Id" selected="@(mascota.Id == mascotaId)">@mascota.Nombre (@mascota.Especie) — @mascota.Duenno?.Nombre</option>
+                    }
+                </select>
+            </div>
+            <table id="tblHistorial" class="display" style="width:100%">
+                <thead>
+                    <tr>
+                        <th>Fecha y hora</th>
+                        <th>Motivo</th>
+                        <th>Estado</th>
+                        <th style="width:12%" class="text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@await Html.PartialAsync("_Create", new CitaDto())
+@await Html.PartialAsync("_Edit", new CitaDto())
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/cita.js" asp-append-version="true"></script>
+}

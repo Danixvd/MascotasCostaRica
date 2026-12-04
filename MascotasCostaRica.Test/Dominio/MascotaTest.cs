@@ -8,7 +8,8 @@ namespace MascotasCostaRica.Test.Dominio
         [InlineData(0)]
         [InlineData(1)]
         [InlineData(15)]
-        public void ValidarReglaNegocioEdad_EdadCeroOMayor_RetornaTrue(int edad)
+        [InlineData(Mascota.EdadMaxima)]
+        public void ValidarReglaNegocioEdad_EdadDentroDelRango_RetornaTrue(int edad)
         {
             // Arrange
             var mascota = new Mascota { Nombre = "Firulais", Especie = "Perro", Edad = edad };
@@ -23,7 +24,9 @@ namespace MascotasCostaRica.Test.Dominio
         [Theory]
         [InlineData(-1)]
         [InlineData(-10)]
-        public void ValidarReglaNegocioEdad_EdadNegativa_RetornaFalse(int edad)
+        [InlineData(Mascota.EdadMaxima + 1)]
+        [InlineData(int.MaxValue)]
+        public void ValidarReglaNegocioEdad_EdadFueraDelRango_RetornaFalse(int edad)
         {
             // Arrange
             var mascota = new Mascota { Nombre = "Firulais", Especie = "Perro", Edad = edad };

@@ -26,6 +26,8 @@ namespace MascotasCostaRica.Test.Dominio
         [InlineData("123456789")]    // 9 digitos
         [InlineData("8888-7777")]    // con guion
         [InlineData("8888777a")]     // con letra
+        [InlineData("８８８８７７７７")]     // digitos de ancho completo (\d de .NET los aceptaria)
+        [InlineData("٨٨٨٨٧٧٧٧")]     // digitos arabigo-indicos
         public void ValidarReglaNegocioTelefono_FormatoInvalido_RetornaFalse(string telefono)
         {
             // Arrange

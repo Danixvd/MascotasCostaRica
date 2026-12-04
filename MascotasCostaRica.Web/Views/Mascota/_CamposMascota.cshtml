@@ -2,29 +2,30 @@
 @* Campos compartidos por los formularios de crear y editar mascota *@
 @{
     var duennos = (List<DuennoDto>)ViewBag.Duennos;
+    var prefijo = ViewData["PrefijoId"] as string ?? ""; // Evita ids repetidos entre los modales de crear y editar
 }
 
 <div class="mb-3">
-    <label asp-for="Nombre" class="form-label">Nombre</label>
-    <input asp-for="Nombre" class="form-control" placeholder="Ej. Luna" autocomplete="off" />
+    <label asp-for="Nombre" for="@(prefijo)Nombre" class="form-label">Nombre</label>
+    <input asp-for="Nombre" id="@(prefijo)Nombre" class="form-control" placeholder="Ej. Luna" autocomplete="off" />
     <span asp-validation-for="Nombre" class="text-danger"></span>
 </div>
 <div class="row">
     <div class="col-sm-7 mb-3">
-        <label asp-for="Especie" class="form-label">Especie</label>
-        <input asp-for="Especie" class="form-control" placeholder="Ej. Perro, Gato, Conejo" list="especiesComunes" autocomplete="off" />
+        <label asp-for="Especie" for="@(prefijo)Especie" class="form-label">Especie</label>
+        <input asp-for="Especie" id="@(prefijo)Especie" class="form-control" placeholder="Ej. Perro, Gato, Conejo" list="especiesComunes" autocomplete="off" />
         <span asp-validation-for="Especie" class="text-danger"></span>
     </div>
     <div class="col-sm-5 mb-3">
-        <label asp-for="Edad" class="form-label">Edad (años)</label>
-        <input asp-for="Edad" class="form-control" type="number" min="0" step="1" value=""
-               data-msg-min="La edad no puede ser negativa." data-msg-step="La edad debe ser un número entero." />
+        <label asp-for="Edad" for="@(prefijo)Edad" class="form-label">Edad (años)</label>
+        <input asp-for="Edad" id="@(prefijo)Edad" class="form-control" type="number" min="0" max="150" step="1" value=""
+               data-msg-min="La edad no puede ser negativa." data-msg-max="La edad no puede superar 150 años." data-msg-step="La edad debe ser un número entero." />
         <span asp-validation-for="Edad" class="text-danger"></span>
     </div>
 </div>
 <div class="mb-3">
-    <label asp-for="FkDuenno" class="form-label">Dueño</label>
-    <select asp-for="FkDuenno" class="form-select">
+    <label asp-for="FkDuenno" for="@(prefijo)FkDuenno" class="form-label">Dueño</label>
+    <select asp-for="FkDuenno" id="@(prefijo)FkDuenno" class="form-select">
         <option value="">Seleccione un dueño</option>
         @foreach (var duenno in duennos)
         {

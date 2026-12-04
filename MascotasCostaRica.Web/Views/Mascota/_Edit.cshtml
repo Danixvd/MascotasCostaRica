@@ -1,4 +1,7 @@
 @model MascotasCostaRica.Application.Dtos.MascotaDto
+@{
+    ViewData["PrefijoId"] = "Editar"; // Los campos de este modal usan ids "EditarNombre", "EditarEdad"...
+}
 
 <div class="modal fade modal-clinica" id="modalEditarMascota" tabindex="-1" aria-labelledby="modalEditarMascotaLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -12,7 +15,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
-                    <input asp-for="Id" type="hidden" />
+                    <input asp-for="Id" id="EditarId" type="hidden" />
                     <partial name="_CamposMascota" model="Model" />
                 </div>
                 <div class="modal-footer">

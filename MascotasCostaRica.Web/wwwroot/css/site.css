@@ -451,3 +451,9 @@ div.dt-container .dt-input:focus,
     font-size: .75rem;
     text-transform: uppercase;
 }
+
+/* Nombres o motivos muy largos sin espacios se parten en lugar de salirse de la columna */
+table.dataTable tbody td,
+.lista-citas li {
+    overflow-wrap: anywhere;
+}

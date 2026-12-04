@@ -10,6 +10,11 @@ public partial class Mascota
     /// </summary>
     public const int EdadMinima = 0;
 
+    /// <summary>
+    /// Edad maxima razonable (algunas tortugas y aves superan los 100 años).
+    /// </summary>
+    public const int EdadMaxima = 150;
+
     public int Id { get; set; }
 
     public string Nombre { get; set; } = null!;
@@ -27,11 +32,11 @@ public partial class Mascota
     public virtual ICollection<Cita> Citas { get; set; } = new List<Cita>();
 
     /// <summary>
-    /// Valida que la edad de la mascota no sea negativa.
+    /// Valida que la edad de la mascota no sea negativa ni supere la edad maxima.
     /// </summary>
-    /// <returns>true si la edad es mayor o igual a cero.</returns>
+    /// <returns>true si la edad esta entre <see cref="EdadMinima"/> y <see cref="EdadMaxima"/>.</returns>
     public bool ValidarReglaNegocioEdad()
     {
-        return Edad >= EdadMinima;
+        return Edad >= EdadMinima && Edad <= EdadMaxima;
     }
 }

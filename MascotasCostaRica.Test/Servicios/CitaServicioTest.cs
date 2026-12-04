@@ -139,7 +139,11 @@ namespace MascotasCostaRica.Test.Servicios
         [Fact]
         public async Task CrearCita_LaBaseDeDatosRechazaDuplicado_RetornaError409()
         {
-            // Arrange: simula dos usuarios agendando al mismo tiempo; la validacion pasa pero el indice unico falla
+            // Arrange: simula dos usuarios agendando al mismo tiempo; la validacion pasa (aun no existe),
+            // otro usuario guarda primero y el indice unico rechaza esta cita (ahora si existe)
+            _citaRepositorioMock.SetupSequence(r => r.ExisteCitaAsync(2, It.IsAny<DateTime>(), 0, It.IsAny<CancellationToken>()))
+                .ReturnsAsync(false)
+                .ReturnsAsync(true);
             _citaRepositorioMock.Setup(r => r.CreateAsync(It.IsAny<Cita>(), It.IsAny<CancellationToken>()))
                 .ThrowsAsync(new DbUpdateException("Indice unico"));
 
@@ -148,6 +152,49 @@ namespace MascotasCostaRica.Test.Servicios
 
             // Assert
             Assert.Equal(CodigosRespuesta.Conflicto, resultado.Codigo);
+        }
+
+        [Fact]
+        public async Task CrearCita_ErrorDeBaseDeDatosQueNoEsDuplicado_NoSeReportaComoDuplicado()
+        {
+            // Arrange: la BD falla por otra razon y no existe otra cita a esa hora
+            _citaRepositorioMock.Setup(r => r.CreateAsync(It.IsAny<Cita>(), It.IsAny<CancellationToken>()))
+                .ThrowsAsync(new DbUpdateException("Otro error"));
+
+            // Act y Assert: la excepcion sigue hacia el middleware global (500), no se disfraza de 409
+            await Assert.ThrowsAsync<DbUpdateException>(() => _servicio.CrearCitaAsync(CrearCitaDto()));
+        }
+
+        [Fact]
+        public async Task CrearCita_ConId_IgnoraElIdEnviado()
+        {
+            // Arrange
+            _citaRepositorioMock.Setup(r => r.CreateAsync(It.IsAny<Cita>(), It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+            // Act
+            var resultado = await _servicio.CrearCitaAsync(CrearCitaDto(id: 999));
+
+            // Assert: se guarda con Id = 0 y la busqueda de duplicados no excluye ninguna cita
+            Assert.True(resultado.EsCorrecto);
+            _citaRepositorioMock.Verify(r => r.ExisteCitaAsync(2, It.IsAny<DateTime>(), 0, It.IsAny<CancellationToken>()), Times.Once);
+            _citaRepositorioMock.Verify(r => r.CreateAsync(It.Is<Cita>(c => c.Id == 0), It.IsAny<CancellationToken>()), Times.Once);
+        }
+
+        [Fact]
+        public async Task CrearCita_FechaEnUtc_SeGuardaEnHoraLocal()
+        {
+            // Arrange: "2030-01-11T15:00:00Z" llega con Kind = Utc
+            var fechaUtc = new DateTime(2030, 1, 11, 15, 0, 0, DateTimeKind.Utc);
+            var esperada = fechaUtc.ToLocalTime();
+            _citaRepositorioMock.Setup(r => r.CreateAsync(It.IsAny<Cita>(), It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+            // Act
+            await _servicio.CrearCitaAsync(CrearCitaDto(fechaUtc));
+
+            // Assert
+            _citaRepositorioMock.Verify(r => r.CreateAsync(
+                It.Is<Cita>(c => c.FechaHora == esperada && c.FechaHora.Kind == DateTimeKind.Unspecified),
+                It.IsAny<CancellationToken>()), Times.Once);
         }
 
         // ---------- Actualizar ----------

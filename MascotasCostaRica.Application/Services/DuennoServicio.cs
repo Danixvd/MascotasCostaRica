@@ -35,6 +35,7 @@ public class DuennoServicio : IDuennoServicio
     {
         var respuesta = new Respuesta<DuennoDto>();
         var duennoEntity = MapearYLimpiar(duenno);
+        duennoEntity.Id = 0; // El Id lo genera la BD (IDENTITY); se ignora si el cliente envia uno
 
         if (!duennoEntity.ValidarReglaNegocioTelefono())
         {

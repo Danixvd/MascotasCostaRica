@@ -9,8 +9,9 @@ public partial class Duenno
 {
     /// <summary>
     /// Formato valido del telefono: exactamente 8 digitos (formato de Costa Rica).
+    /// Se usa [0-9] y no \d porque en .NET \d acepta digitos de cualquier alfabeto (por ejemplo "８" o "٨").
     /// </summary>
-    public const string FormatoTelefono = @"^\d{8}$";
+    public const string FormatoTelefono = "^[0-9]{8}$";
 
     public int Id { get; set; }
 

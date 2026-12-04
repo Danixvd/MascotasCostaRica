@@ -12,15 +12,15 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body">
-                    <input asp-for="Id" type="hidden" />
+                    <input asp-for="Id" id="EditarId" type="hidden" />
                     <div class="mb-3">
-                        <label asp-for="Nombre" class="form-label">Nombre completo</label>
-                        <input asp-for="Nombre" class="form-control" autocomplete="off" />
+                        <label asp-for="Nombre" for="EditarNombre" class="form-label">Nombre completo</label>
+                        <input asp-for="Nombre" id="EditarNombre" class="form-control" autocomplete="off" />
                         <span asp-validation-for="Nombre" class="text-danger"></span>
                     </div>
                     <div class="mb-3">
-                        <label asp-for="Telefono" class="form-label">Teléfono</label>
-                        <input asp-for="Telefono" class="form-control" maxlength="8" inputmode="numeric" autocomplete="off" />
+                        <label asp-for="Telefono" for="EditarTelefono" class="form-label">Teléfono</label>
+                        <input asp-for="Telefono" id="EditarTelefono" class="form-control" maxlength="8" inputmode="numeric" autocomplete="off" />
                         <span asp-validation-for="Telefono" class="text-danger"></span>
                         <div class="form-text">8 dígitos, sin guiones ni espacios.</div>
                     </div>

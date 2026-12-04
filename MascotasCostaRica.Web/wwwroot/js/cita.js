@@ -96,7 +96,7 @@
                 this.fijarFechaMinima(form);
                 const id = this.mascotaFiltrada();
                 if (id !== '0') {
-                    form.find('#FkMascota').val(id);
+                    form.find('[name="FkMascota"]').val(id);
                 }
             });
 
@@ -136,10 +136,10 @@
                 const form = $('#formEditarCita');
                 App.limpiarFormulario(form);
                 this.fijarFechaMinima(form);
-                form.find('#Id').val(respuesta.dato.id);
-                form.find('#FkMascota').val(respuesta.dato.fkMascota);
-                form.find('#FechaHora').val(App.fechaParaInput(respuesta.dato.fechaHora));
-                form.find('#Motivo').val(respuesta.dato.motivo);
+                form.find('[name="Id"]').val(respuesta.dato.id);
+                form.find('[name="FkMascota"]').val(respuesta.dato.fkMascota);
+                form.find('[name="FechaHora"]').val(App.fechaParaInput(respuesta.dato.fechaHora));
+                form.find('[name="Motivo"]').val(respuesta.dato.motivo);
                 $('#modalEditarCita').modal('show');
             }).fail(App.errorConexion);
         },

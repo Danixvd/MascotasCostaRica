@@ -70,9 +70,9 @@
 
                 const form = $('#formEditarDuenno');
                 App.limpiarFormulario(form);
-                form.find('#Id').val(respuesta.dato.id);
-                form.find('#Nombre').val(respuesta.dato.nombre);
-                form.find('#Telefono').val(respuesta.dato.telefono);
+                form.find('[name="Id"]').val(respuesta.dato.id);
+                form.find('[name="Nombre"]').val(respuesta.dato.nombre);
+                form.find('[name="Telefono"]').val(respuesta.dato.telefono);
                 $('#modalEditarDuenno').modal('show');
             }).fail(App.errorConexion);
         },

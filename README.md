@@ -73,7 +73,7 @@ Todas las respuestas de la API tienen la misma forma:
 { "esCorrecto": true, "mensaje": "Cita agendada correctamente.", "codigo": 200, "dato": { } }
 ```
 
-Las reglas de negocio que no se cumplen se devuelven como `esCorrecto: false` con su código (400, 404 o 409); no se manejan con excepciones.
+Las reglas de negocio que no se cumplen se devuelven como `esCorrecto: false` con su código (400, 404 o 409); no se manejan con excepciones. Los errores de formato (JSON mal formado, tipos incorrectos, rutas inexistentes) también responden con esta estructura y mensajes en español.
 
 ## Endpoints de la API
 
@@ -93,12 +93,12 @@ Las reglas de negocio que no se cumplen se devuelven como `esCorrecto: false` co
 | Registrar mascotas (nombre, especie, edad) asociadas a un dueño | `MascotaServicio` valida que el dueño exista |
 | Ver mascotas por dueño | `GET /api/Duennos/{id}/Mascotas`, filtro en pantalla **Mascotas** |
 | Editar / eliminar mascotas | `MascotaServicio`; al eliminar se borra su historial (Cascade) |
-| Edad >= 0 | `Mascota.ValidarReglaNegocioEdad()` + `[Range]` en DTO + `CHECK` en BD |
+| Edad >= 0 (y como máximo 150 años) | `Mascota.ValidarReglaNegocioEdad()` + `[Range]` en DTO + `CHECK` en BD |
 | Agendar citas (mascota, fecha, motivo) | `CitaServicio.CrearCitaAsync` (además exige fecha futura) |
 | Citas futuras ordenadas por fecha | `GET /api/Citas/Futuras`, pestaña **Próximas citas** |
 | Historial de citas por mascota | `GET /api/Mascotas/{id}/Citas`, pestaña **Historial por mascota** |
 | Sin dos citas de la misma mascota a la misma fecha y hora | `CitaServicio` (409) + índice único `(FKMascota, FechaHora)` en BD |
-| No repetir IDs | Llaves primarias `IDENTITY` generadas por SQL Server |
+| No repetir IDs | Llaves primarias `IDENTITY` generadas por SQL Server (al crear se ignora cualquier `id` enviado) |
 | SQL Server + EF Core, Repository, inyección de dependencias | `ApplicationDbContext`, `Repository<T>`, registros en `Program.cs` |
 
 ## Pruebas
@@ -106,4 +106,5 @@ Las reglas de negocio que no se cumplen se devuelven como `esCorrecto: false` co
 - **Dominio:** reglas de teléfono, edad y fecha futura.
 - **Repositorios:** CRUD, consultas propias, cascada, y que la BD rechace duplicados, edades negativas y eliminar dueños con mascotas.
 - **Servicios:** cada regla de negocio con repositorios simulados (Moq) y un reloj simulado (`IReloj`).
+- **DTOs:** validaciones de los DataAnnotations (teléfono, edad y fecha obligatorias).
 - **Mapeo:** configuración de AutoMapper válida.

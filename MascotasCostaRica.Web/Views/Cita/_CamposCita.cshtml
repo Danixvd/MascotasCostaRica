@@ -2,11 +2,12 @@
 @* Campos compartidos por los formularios de agendar y editar cita *@
 @{
     var mascotas = (List<MascotaDto>)ViewBag.Mascotas;
+    var prefijo = ViewData["PrefijoId"] as string ?? ""; // Evita ids repetidos entre los modales de crear y editar
 }
 
 <div class="mb-3">
-    <label asp-for="FkMascota" class="form-label">Mascota</label>
-    <select asp-for="FkMascota" class="form-select">
+    <label asp-for="FkMascota" for="@(prefijo)FkMascota" class="form-label">Mascota</label>
+    <select asp-for="FkMascota" id="@(prefijo)FkMascota" class="form-select">
         <option value="">Seleccione una mascota</option>
         @foreach (var mascota in mascotas)
         {
@@ -16,13 +17,13 @@
     <span asp-validation-for="FkMascota" class="text-danger"></span>
 </div>
 <div class="mb-3">
-    <label asp-for="FechaHora" class="form-label">Fecha y hora</label>
-    <input asp-for="FechaHora" class="form-control input-fecha-cita" type="datetime-local" value="" data-msg-min="La cita debe agendarse en una fecha y hora futura." />
+    <label asp-for="FechaHora" for="@(prefijo)FechaHora" class="form-label">Fecha y hora</label>
+    <input asp-for="FechaHora" id="@(prefijo)FechaHora" class="form-control input-fecha-cita" type="datetime-local" value="" data-msg-min="La cita debe agendarse en una fecha y hora futura." />
     <span asp-validation-for="FechaHora" class="text-danger"></span>
     <div class="form-text">Una mascota no puede tener dos citas a la misma fecha y hora.</div>
 </div>
 <div class="mb-3">
-    <label asp-for="Motivo" class="form-label">Motivo</label>
-    <textarea asp-for="Motivo" class="form-control" rows="3" maxlength="250" placeholder="Ej. Vacuna anual, control, desparasitación..."></textarea>
+    <label asp-for="Motivo" for="@(prefijo)Motivo" class="form-label">Motivo</label>
+    <textarea asp-for="Motivo" id="@(prefijo)Motivo" class="form-control" rows="3" maxlength="250" placeholder="Ej. Vacuna anual, control, desparasitación..."></textarea>
     <span asp-validation-for="Motivo" class="text-danger"></span>
 </div>

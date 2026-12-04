@@ -17,6 +17,7 @@ const App = (() => {
             iconColor: colores.ciruela, // Sin verde: el exito se muestra en ciruela
             title: '¡Listo!',
             text: mensaje,
+            confirmButtonText: 'Aceptar',
             confirmButtonColor: colores.ciruela,
             timer: 2200,
             timerProgressBar: true
@@ -29,6 +30,7 @@ const App = (() => {
             iconColor: colores.rojo,
             title: 'No se pudo completar',
             text: mensaje,
+            confirmButtonText: 'Aceptar',
             confirmButtonColor: colores.ciruela
         });
     }

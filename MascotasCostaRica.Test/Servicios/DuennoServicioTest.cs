@@ -91,6 +91,22 @@ namespace MascotasCostaRica.Test.Servicios
         }
 
         [Fact]
+        public async Task CrearDuenno_ConId_IgnoraElIdEnviado()
+        {
+            // Arrange: el Id lo genera la BD; si se enviara al INSERT, SQL Server rechazaria el IDENTITY
+            _repositorioMock.Setup(r => r.CreateAsync(It.IsAny<Duenno>(), It.IsAny<CancellationToken>())).ReturnsAsync(true);
+            var duenno = CrearDuennoDto();
+            duenno.Id = 999;
+
+            // Act
+            var resultado = await _servicio.CrearDuennoAsync(duenno);
+
+            // Assert
+            Assert.True(resultado.EsCorrecto);
+            _repositorioMock.Verify(r => r.CreateAsync(It.Is<Duenno>(d => d.Id == 0), It.IsAny<CancellationToken>()), Times.Once);
+        }
+
+        [Fact]
         public async Task CrearDuenno_RepositorioFalla_RetornaError500()
         {
             // Arrange

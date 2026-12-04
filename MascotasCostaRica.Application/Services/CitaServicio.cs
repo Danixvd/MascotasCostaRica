@@ -52,6 +52,7 @@ public class CitaServicio : ICitaServicio
     {
         var respuesta = new Respuesta<CitaDto>();
         var citaEntity = MapearYLimpiar(cita);
+        citaEntity.Id = 0; // El Id lo genera la BD (IDENTITY); se ignora si el cliente envia uno
 
         var error = await ValidarAsync(citaEntity, cancellationToken);
         if (error is not null)
@@ -68,7 +69,13 @@ public class CitaServicio : ICitaServicio
         }
         catch (DbUpdateException)
         {
-            // Respaldo: si dos usuarios agendan al mismo tiempo, el indice unico de la BD rechaza la segunda cita
+            // Respaldo: si dos usuarios agendan al mismo tiempo, el indice unico de la BD rechaza la segunda cita.
+            // Cualquier otro error de BD no se disfraza de duplicado: sigue al middleware global (500)
+            if (!await EsCitaDuplicadaAsync(citaEntity, cancellationToken))
+            {
+                throw;
+            }
+
             return respuesta.Error(MensajeCitaDuplicada, CodigosRespuesta.Conflicto);
         }
 
@@ -101,6 +108,11 @@ public class CitaServicio : ICitaServicio
         }
         catch (DbUpdateException)
         {
+            if (!await EsCitaDuplicadaAsync(citaEntity, cancellationToken))
+            {
+                throw;
+            }
+
             return respuesta.Error(MensajeCitaDuplicada, CodigosRespuesta.Conflicto);
         }
 
@@ -150,8 +162,21 @@ public class CitaServicio : ICitaServicio
     }
 
     /// <summary>
+    /// Despues de un error al guardar, confirma si fue porque ya existe otra cita de la mascota a esa hora.
+    /// </summary>
+    /// <param name="cita">Cita que se intento guardar.</param>
+    /// <param name="cancellationToken">Token para cancelar la consulta.</param>
+    /// <returns>true si el error se debio a una cita duplicada.</returns>
+    private Task<bool> EsCitaDuplicadaAsync(Cita cita, CancellationToken cancellationToken)
+    {
+        return _citaRepository.ExisteCitaAsync(cita.FkMascota, cita.FechaHora, cita.Id, cancellationToken);
+    }
+
+    /// <summary>
     /// Convierte el DTO a entidad, limpia el motivo y quita segundos y milisegundos de la fecha,
     /// para que "10:00:00" y "10:00:35" se consideren la misma hora al detectar duplicados.
+    /// Si la fecha llega con zona horaria ("Z" o "-06:00") se pasa a la hora local del servidor,
+    /// que es la misma con la que se comparan las citas futuras.
     /// </summary>
     /// <param name="cita">DTO recibido.</param>
     /// <returns>Entidad lista para validar y guardar.</returns>
@@ -159,9 +184,9 @@ public class CitaServicio : ICitaServicio
     {
         var citaEntity = _mapper.Map<Cita>(cita);
         citaEntity.Motivo = citaEntity.Motivo.Trim();
-        citaEntity.FechaHora = new DateTime(
-            citaEntity.FechaHora.Year, citaEntity.FechaHora.Month, citaEntity.FechaHora.Day,
-            citaEntity.FechaHora.Hour, citaEntity.FechaHora.Minute, 0, citaEntity.FechaHora.Kind);
+
+        var fecha = citaEntity.FechaHora.Kind == DateTimeKind.Utc ? citaEntity.FechaHora.ToLocalTime() : citaEntity.FechaHora;
+        citaEntity.FechaHora = new DateTime(fecha.Year, fecha.Month, fecha.Day, fecha.Hour, fecha.Minute, 0, DateTimeKind.Unspecified);
         return citaEntity;
     }
 }

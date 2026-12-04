@@ -16,7 +16,7 @@ public class Respuesta<T>
     public Respuesta()
     {
         EsCorrecto = true;
-        Mensaje = "Operacion realizada correctamente";
+        Mensaje = "Operación realizada correctamente.";
         Codigo = CodigosRespuesta.Correcto;
     }
 

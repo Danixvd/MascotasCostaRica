@@ -74,17 +74,33 @@ namespace MascotasCostaRica.Test.Servicios
                 It.IsAny<CancellationToken>()), Times.Once);
         }
 
-        [Fact]
-        public async Task CrearMascota_EdadNegativa_RetornaError400SinGuardar()
+        [Theory]
+        [InlineData(-1)]
+        [InlineData(151)]
+        public async Task CrearMascota_EdadFueraDelRango_RetornaError400SinGuardar(int edad)
         {
             // Act
-            var resultado = await _servicio.CrearMascotaAsync(CrearMascotaDto(edad: -1));
+            var resultado = await _servicio.CrearMascotaAsync(CrearMascotaDto(edad));
 
             // Assert
             Assert.False(resultado.EsCorrecto);
             Assert.Equal(CodigosRespuesta.SolicitudInvalida, resultado.Codigo);
-            Assert.Equal("La edad de la mascota no puede ser negativa.", resultado.Mensaje);
+            Assert.Equal("La edad de la mascota debe estar entre 0 y 150 años.", resultado.Mensaje);
             _mascotaRepositorioMock.Verify(r => r.CreateAsync(It.IsAny<Mascota>(), It.IsAny<CancellationToken>()), Times.Never);
+        }
+
+        [Fact]
+        public async Task CrearMascota_ConId_IgnoraElIdEnviado()
+        {
+            // Arrange: CrearMascotaDto trae Id = 1; la mascota nueva debe llegar al repositorio con Id = 0
+            _mascotaRepositorioMock.Setup(r => r.CreateAsync(It.IsAny<Mascota>(), It.IsAny<CancellationToken>())).ReturnsAsync(true);
+
+            // Act
+            var resultado = await _servicio.CrearMascotaAsync(CrearMascotaDto());
+
+            // Assert
+            Assert.True(resultado.EsCorrecto);
+            _mascotaRepositorioMock.Verify(r => r.CreateAsync(It.Is<Mascota>(m => m.Id == 0), It.IsAny<CancellationToken>()), Times.Once);
         }
 
         [Fact]

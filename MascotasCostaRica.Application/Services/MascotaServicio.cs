@@ -42,6 +42,7 @@ public class MascotaServicio : IMascotaServicio
     {
         var respuesta = new Respuesta<MascotaDto>();
         var mascotaEntity = MapearYLimpiar(mascota);
+        mascotaEntity.Id = 0; // El Id lo genera la BD (IDENTITY); se ignora si el cliente envia uno
 
         var error = await ValidarAsync(mascotaEntity, cancellationToken);
         if (error is not null)
@@ -98,7 +99,7 @@ public class MascotaServicio : IMascotaServicio
     }
 
     /// <summary>
-    /// Valida las reglas de negocio de la mascota: edad no negativa y dueño existente.
+    /// Valida las reglas de negocio de la mascota: edad dentro del rango permitido y dueño existente.
     /// </summary>
     /// <param name="mascota">Mascota a validar.</param>
     /// <param name="cancellationToken">Token para cancelar la consulta.</param>
@@ -107,7 +108,7 @@ public class MascotaServicio : IMascotaServicio
     {
         if (!mascota.ValidarReglaNegocioEdad())
         {
-            return "La edad de la mascota no puede ser negativa.";
+            return $"La edad de la mascota debe estar entre {Mascota.EdadMinima} y {Mascota.EdadMaxima} años.";
         }
 
         if (await _duennoRepository.GetByIdAsync(mascota.FkDuenno, cancellationToken) is null)

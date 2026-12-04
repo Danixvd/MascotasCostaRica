@@ -66,7 +66,7 @@
                 App.limpiarFormulario(form);
                 const id = this.duennoFiltrado();
                 if (id !== '0') {
-                    form.find('#FkDuenno').val(id);
+                    form.find('[name="FkDuenno"]').val(id);
                 }
             });
 
@@ -98,11 +98,11 @@
 
                 const form = $('#formEditarMascota');
                 App.limpiarFormulario(form);
-                form.find('#Id').val(respuesta.dato.id);
-                form.find('#Nombre').val(respuesta.dato.nombre);
-                form.find('#Especie').val(respuesta.dato.especie);
-                form.find('#Edad').val(respuesta.dato.edad);
-                form.find('#FkDuenno').val(respuesta.dato.fkDuenno);
+                form.find('[name="Id"]').val(respuesta.dato.id);
+                form.find('[name="Nombre"]').val(respuesta.dato.nombre);
+                form.find('[name="Especie"]').val(respuesta.dato.especie);
+                form.find('[name="Edad"]').val(respuesta.dato.edad);
+                form.find('[name="FkDuenno"]').val(respuesta.dato.fkDuenno);
                 $('#modalEditarMascota').modal('show');
             }).fail(App.errorConexion);
         },
